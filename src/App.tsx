@@ -37,7 +37,7 @@ export default function App() {
         {/* Крок 3: сюди підключимо BannerFullSupport та Reviews */}
       </main>
 
-      {/* Тимчасова заглушка футера до створення Footer.tsx */}
+      {/* Серый цвет текста оставлен только здесь — год, бренд и улица */}
       <footer
         id="contacts"
         className="border-t border-white/10 bg-[var(--bg-base)] py-8"
@@ -151,20 +151,19 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
       aria-labelledby="lead-modal-title"
       className="fixed inset-0 z-[60] flex items-center justify-center p-4"
     >
-      {/* Backdrop */}
+      {/* Чёткое затемнение без блюра */}
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/80"
       />
 
-      {/* Картка модалки */}
-      <div className="relative z-10 w-full max-w-lg rounded-3xl border border-[var(--gold-accent-border)] bg-[#121210] p-6 text-white shadow-2xl sm:p-8">
+      <div className="relative z-10 w-full max-w-lg rounded-3xl border border-[var(--gold-accent-border)] bg-[#141412] p-6 text-white shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={onClose}
           aria-label="Закрити вікно"
-          className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:border-[var(--gold-accent)] hover:text-white active:scale-90 sm:right-5 sm:top-5"
+          className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[var(--bg-base)] text-white transition-colors hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] active:scale-90 sm:right-5 sm:top-5"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -180,7 +179,7 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
             >
               Заявку прийнято
             </h3>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-white">
               Менеджер {CONTACTS.brand} зв&apos;яжеться з вами найближчим часом
               для уточнення деталей.
             </p>
@@ -200,14 +199,14 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
                 {carModel ? "Запит по автомобілю" : "Підбір авто з Кореї"}
               </h3>
 
-              <p className="mt-1.5 text-sm text-zinc-400">
+              <p className="mt-1.5 text-sm text-white">
                 Залиште контакти — прорахуємо варіанти під ключ і відповімо на
                 всі питання.
               </p>
 
               {carModel && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] px-3.5 py-2 text-xs text-zinc-300">
-                  <span className="text-zinc-500">Обране авто:</span>
+                <div className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] px-3.5 py-2 text-xs text-white">
+                  <span>Обране авто:</span>
                   <span className="font-semibold text-[var(--gold-accent)]">
                     {carModel}
                   </span>
@@ -219,7 +218,7 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
               <div>
                 <label
                   htmlFor="lead-name"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-white"
                 >
                   Ім&apos;я
                 </label>
@@ -230,14 +229,14 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Наприклад, Олександр"
-                  className="h-12 w-full rounded-2xl border border-white/15 bg-[var(--bg-base)] px-4 text-sm font-medium text-white placeholder-zinc-500 transition-colors focus:border-[var(--gold-accent)] focus:outline-none sm:text-base"
+                  className="h-12 w-full rounded-2xl border border-white/20 bg-[var(--bg-base)] px-4 text-sm font-medium text-white placeholder-white/45 transition-colors focus:border-[var(--gold-accent)] focus:outline-none sm:text-base"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="lead-phone"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-white"
                 >
                   Телефон *
                 </label>
@@ -252,10 +251,10 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
                     if (error) setError("")
                   }}
                   placeholder="+380 (__) ___-__-__"
-                  className={`h-12 w-full rounded-2xl border bg-[var(--bg-base)] px-4 text-sm font-medium text-white placeholder-zinc-500 transition-colors focus:outline-none sm:text-base ${
+                  className={`h-12 w-full rounded-2xl border bg-[var(--bg-base)] px-4 text-sm font-medium text-white placeholder-white/45 transition-colors focus:outline-none sm:text-base ${
                     error
                       ? "border-red-500 focus:border-red-500"
-                      : "border-white/15 focus:border-[var(--gold-accent)]"
+                      : "border-white/20 focus:border-[var(--gold-accent)]"
                   }`}
                 />
               </div>
@@ -263,10 +262,10 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
               <div>
                 <label
                   htmlFor="lead-comment"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-white"
                 >
                   Бажане авто / бюджет{" "}
-                  <span className="font-normal normal-case text-zinc-500">
+                  <span className="font-normal normal-case text-[var(--gold-accent)]">
                     (необов&apos;язково)
                   </span>
                 </label>
@@ -276,7 +275,7 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Наприклад: кросовер від 2020 року, бюджет до $22 000"
-                  className="w-full resize-none rounded-2xl border border-white/15 bg-[var(--bg-base)] px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors focus:border-[var(--gold-accent)] focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-white/20 bg-[var(--bg-base)] px-4 py-3 text-sm text-white placeholder-white/45 transition-colors focus:border-[var(--gold-accent)] focus:outline-none"
                 />
               </div>
 

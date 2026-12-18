@@ -1,19 +1,11 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
 :root {
+  /* Шрифти */
+  --font-display: "Exo 2", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono-step: "JetBrains Mono", monospace;
+
   /* Тёмные плашки и фоны */
   --bg-base: #0B0B0B;
   --bg-btn-secondary-base: #121210;
@@ -40,6 +32,37 @@ html {
   --gold-header-line: #A98A53;
   --gold-burger-border: rgba(203, 164, 93, 0.55);
   --gold-icon: #C8A45D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-step-number {
+  font-family: var(--font-mono-step);
+  font-style: italic;
+  font-weight: 800;
 }
 
 @keyframes gold-shimmer {
@@ -93,4 +116,13 @@ html {
   stroke: var(--gold-btn-stroke-hover);
   stroke-dasharray: 50 0;
   stroke-dashoffset: 24;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

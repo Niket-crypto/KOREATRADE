@@ -11,9 +11,10 @@ import {
   MapPin,
 } from "lucide-react"
 import { CONTACTS, HERO_BENEFITS, NAV_LINKS } from "./data"
+import { Reveal } from "./Reveal"
 import type { Car } from "./types"
 
-const HERO_PHOTO = "/hero-bg.jpg"
+const HERO_PHOTO = "/hero-bg.jpeg"
 
 type LeadTriggerProps = {
   onOpenLead: (source: string, carModel?: string) => void
@@ -44,20 +45,20 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
         <div className="relative z-10 flex h-16 items-center justify-end rounded-full bg-[var(--bg-base)] px-5 sm:px-7 md:justify-between">
           <a
             href="#top"
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 font-bold tracking-tight md:static md:translate-x-0 md:translate-y-0"
+            className="font-display absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 font-bold tracking-tight md:static md:translate-x-0 md:translate-y-0"
           >
             <img
               src="/Korea_trade_logo.svg"
               alt={CONTACTS.brand}
               className="h-12 max-w-[175px] object-contain md:h-10 md:max-w-[120px]"
             />
-            <span className="hidden border-l border-[var(--gold-accent-border)] pl-2 text-xs font-medium text-[var(--gold-accent)] md:inline-block">
+            <span className="font-display hidden border-l border-[var(--gold-accent-border)] pl-2 text-xs font-bold uppercase italic tracking-wide text-[var(--gold-accent)] md:inline-block">
               {CONTACTS.tagline}
             </span>
           </a>
 
           <nav aria-label="Основна навігація" className="hidden md:block">
-            <ul className="flex items-center gap-8 text-sm font-medium text-zinc-300">
+            <ul className="flex items-center gap-8 text-sm font-medium text-white">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
@@ -75,7 +76,7 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
             <button
               type="button"
               onClick={() => handleOpenFromHeader("Шапка сайту")}
-              className="btn-gold-primary hidden h-10 cursor-pointer items-center justify-center rounded-full px-5 text-sm font-bold transition-all active:scale-95 md:inline-flex"
+              className="btn-gold-primary hidden h-10 cursor-pointer items-center justify-center rounded-full px-5 text-sm font-semibold transition-all active:scale-95 md:inline-flex"
             >
               Підібрати авто
             </button>
@@ -111,7 +112,7 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
         </div>
       </div>
 
-      {/* Мобильное меню вне потока, чтобы не сдвигать Hero */}
+      {/* Мобильное меню вне потока */}
       <div
         aria-hidden={!menuOpen}
         className={`absolute inset-x-4 top-full mt-2 overflow-hidden rounded-3xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] shadow-2xl transition-all duration-300 ease-out sm:inset-x-6 md:hidden ${
@@ -127,7 +128,7 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block border-b border-white/10 py-3 text-sm font-medium text-zinc-200 active:text-[var(--gold-accent)]"
+                  className="block border-b border-white/10 py-3 text-sm font-medium text-white active:text-[var(--gold-accent)]"
                 >
                   {link.label}
                 </a>
@@ -137,7 +138,7 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
           <button
             type="button"
             onClick={() => handleOpenFromHeader("Мобільне меню")}
-            className="btn-gold-primary mt-4 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full text-sm font-bold transition-all active:scale-95"
+            className="btn-gold-primary mt-4 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full text-sm font-semibold transition-all active:scale-95"
           >
             Підібрати авто
           </button>
@@ -176,20 +177,20 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
       />
 
       <div className="mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-16 sm:px-6 md:min-h-[640px] lg:min-h-[720px] lg:px-8">
-        <div className="max-w-2xl">
+        <Reveal direction="left" className="max-w-2xl">
           <h1
             id="hero-title"
-            className="mb-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            className="mb-4 text-4xl font-extrabold italic leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
             Авто з Кореї під ключ — точно у ваш бюджет
           </h1>
 
-          <p className="mb-6 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+          <p className="mb-6 max-w-xl text-sm leading-relaxed text-white sm:text-base">
             Підбираємо, перевіряємо на місці в Кореї, доставляємо та розмитнюємо
             автомобілі з прозорою історією та фіксованою вартістю в договорі.
           </p>
 
-          <ul className="mb-5 space-y-2 text-sm text-zinc-200 sm:text-base">
+          <ul className="mb-5 space-y-2 text-sm text-white sm:text-base">
             {HERO_BENEFITS.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <Check
@@ -205,7 +206,7 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
             href={CONTACTS.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-8 inline-flex items-center gap-2 text-xs font-medium text-zinc-300 transition-colors hover:text-[var(--gold-accent)] sm:text-sm"
+            className="mb-8 inline-flex items-center gap-2 text-xs font-medium text-white transition-colors hover:text-[var(--gold-accent)] sm:text-sm"
           >
             <MapPin
               aria-hidden="true"
@@ -218,7 +219,7 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
             <button
               type="button"
               onClick={() => onOpenLead("Перший екран (Hero)")}
-              className="btn-gold-primary inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-8 text-base font-bold transition-all duration-200 active:scale-95"
+              className="btn-gold-primary inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-8 text-base font-semibold transition-all duration-200 active:scale-95"
             >
               Підібрати авто
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -226,7 +227,7 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
 
             <a
               href="#catalog"
-              className="btn-broken-border relative inline-flex h-12 items-center justify-center rounded-full bg-[var(--bg-btn-secondary)] px-8 text-base font-bold text-white transition-colors duration-300 hover:text-[var(--gold-btn-stroke-hover)] active:scale-95"
+              className="btn-broken-border relative inline-flex h-12 items-center justify-center rounded-full bg-[var(--bg-btn-secondary)] px-8 text-base font-semibold text-white transition-colors duration-300 hover:text-[var(--gold-btn-stroke-hover)] active:scale-95"
             >
               <svg
                 aria-hidden="true"
@@ -246,10 +247,10 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
               <span className="relative z-10">Дивитись каталог</span>
             </a>
           </div>
-        </div>
+        </Reveal>
 
         {photoFailed && (
-          <div className="mt-8 self-start rounded-full border border-dashed border-white/25 bg-white/5 px-4 py-2 text-xs text-white/60 lg:absolute lg:bottom-8 lg:right-8 lg:mt-0">
+          <div className="mt-8 self-start rounded-full border border-dashed border-white/25 bg-[var(--bg-base)] px-4 py-2 text-xs text-white lg:absolute lg:bottom-8 lg:right-8 lg:mt-0">
             Місце для фонового фото: <code>public/hero-bg.jpg</code>
           </div>
         )}
@@ -259,7 +260,7 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
 }
 
 // ============================================================================
-// CAR CARD (мини-слайдер на scroll-snap + стрелки + точки)
+// CAR CARD (свайп як у TikTok на мобілці + стрілки тільки на десктопі)
 // ============================================================================
 
 type CarCardProps = {
@@ -297,18 +298,18 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
   }
 
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#121210] transition-colors duration-300 hover:border-[var(--gold-accent-border)]">
+    <article className="group flex w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#161614] transition-colors duration-300 hover:border-[var(--gold-accent-border)]">
       {/* Слайдер фото */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#181816]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#121210]">
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto"
+          className="no-scrollbar flex h-full w-full touch-pan-x snap-x snap-mandatory overflow-x-auto"
         >
           {car.images.map((src, idx) => (
             <div
               key={`${car.id}-${idx}`}
-              className="relative h-full w-full shrink-0 snap-center"
+              className="relative h-full w-full shrink-0 snap-center snap-always"
             >
               {!failedImages[idx] ? (
                 <img
@@ -323,39 +324,30 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
                   className="h-full w-full select-none object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#191917] to-[#0f0f0e] px-4 text-center text-zinc-500">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#1b1b19] to-[#111110] px-4 text-center text-white">
                   <CarIcon
-                    className="h-8 w-8 text-[var(--gold-icon)]/60"
+                    className="h-8 w-8 text-[var(--gold-icon)]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-medium text-zinc-400">
+                  <span className="text-xs font-medium text-white">
                     {car.name}
                   </span>
-                  <code className="text-[11px] text-zinc-500">
-                    public{src}
-                  </code>
+                  <code className="text-[11px] text-white">public{src}</code>
                 </div>
               )}
             </div>
           ))}
         </div>
 
-        {/* Бейдж */}
-        {car.badge && (
-          <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-[var(--gold-accent-border)] bg-[var(--bg-base)]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-[var(--gold-accent)] backdrop-blur-sm">
-            {car.badge}
-          </span>
-        )}
-
-        {/* Стрелки переключения */}
+        {/* Стрелки — только на десктопе (md+), на мобилке чистый свайп */}
         {total > 1 && (
           <>
             <button
               type="button"
               onClick={() => goToSlide(activeIndex - 1)}
               aria-label={`Попереднє фото ${car.name}`}
-              className="absolute left-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-all hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] active:scale-90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              className="absolute left-2.5 top-1/2 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[var(--bg-base)]/85 text-white transition-all hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] active:scale-90 md:flex md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -363,13 +355,13 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
               type="button"
               onClick={() => goToSlide(activeIndex + 1)}
               aria-label={`Наступне фото ${car.name}`}
-              className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition-all hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] active:scale-90 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              className="absolute right-2.5 top-1/2 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[var(--bg-base)]/85 text-white transition-all hover:border-[var(--gold-accent)] hover:text-[var(--gold-accent)] active:scale-90 md:flex md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
             {/* Индикаторы-точки */}
-            <div className="absolute inset-x-0 bottom-2.5 flex items-center justify-center gap-1.5">
+            <div className="pointer-events-none absolute inset-x-0 bottom-2.5 flex items-center justify-center gap-1.5 md:pointer-events-auto">
               {car.images.map((_, idx) => (
                 <button
                   key={`${car.id}-dot-${idx}`}
@@ -380,7 +372,7 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
                   className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                     activeIndex === idx
                       ? "w-5 bg-[var(--gold-accent)]"
-                      : "w-1.5 bg-white/45 hover:bg-white/75"
+                      : "w-1.5 bg-white/45 hover:bg-white/80"
                   }`}
                 />
               ))}
@@ -392,15 +384,16 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
       {/* Информация об авто */}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-4 flex items-start justify-between gap-3">
-          <h3 className="text-lg font-bold leading-snug text-white">
+          <h3 className="text-lg font-extrabold italic leading-snug text-white">
             {car.name}
           </h3>
-          <span className="shrink-0 text-lg font-bold text-[var(--gold-accent)]">
+          <span className="font-display tabular-nums shrink-0 text-lg font-extrabold italic text-[var(--gold-accent)]">
             {car.price}
           </span>
         </div>
 
-        <dl className="mb-5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-y border-white/10 py-3.5 text-xs text-zinc-300">
+        {/* Блок характеристик: чёрная капсула + tabular-nums */}
+        <dl className="mb-5 mt-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-3xl bg-[var(--bg-base)] px-4 py-3 text-xs tabular-nums text-white">
           <div className="flex items-center gap-2">
             <Calendar
               className="h-3.5 w-3.5 shrink-0 text-[var(--gold-icon)]"
@@ -423,7 +416,7 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
             </div>
           </div>
 
-          <div className="col-span-2 flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <Fuel
               className="h-3.5 w-3.5 shrink-0 text-[var(--gold-icon)]"
               aria-hidden="true"
@@ -437,10 +430,11 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
           </div>
         </dl>
 
+        {/* Кнопка: фул золото + чёрный текст при наведении */}
         <button
           type="button"
           onClick={() => onSelectCar(car.name)}
-          className="mt-auto inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--gold-btn-stroke)] bg-[var(--bg-btn-secondary)] px-5 text-sm font-semibold text-white transition-all duration-200 hover:border-[var(--gold-btn-stroke-hover)] hover:bg-[var(--gold-accent-soft)] hover:text-[var(--gold-btn-stroke-hover)] active:scale-95"
+          className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--gold-btn-stroke)] bg-[var(--bg-base)] px-5 text-sm font-semibold text-white transition-all duration-200 hover:border-[var(--gold-accent)] hover:bg-[var(--gold-accent)] hover:text-[#0B0B0B] active:scale-95 active:border-[var(--gold-accent)] active:bg-[var(--gold-accent)] active:text-[#0B0B0B]"
         >
           <span>Замовити схоже</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -10,8 +10,9 @@ import {
   Sparkles,
 } from "lucide-react"
 import { CARS, KOREA_BENEFITS, WORK_STAGES } from "./data"
-import type { BenefitIcon } from "./types"
 import { CarCard } from "./HeaderHero"
+import { Reveal } from "./Reveal"
+import type { BenefitIcon } from "./types"
 
 type LeadTriggerProps = {
   onOpenLead: (source: string, carModel?: string) => void
@@ -26,28 +27,36 @@ export function Catalog({ onOpenLead }: LeadTriggerProps) {
     <section id="catalog" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-accent)]">
+          <Reveal direction="left">
+            <p className="font-display mb-2 text-xs font-bold uppercase italic tracking-[0.2em] text-[var(--gold-accent)]">
               Популярні моделі
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-extrabold italic tracking-tight text-white sm:text-4xl">
               Найчастіше замовляють
             </h2>
-          </div>
+          </Reveal>
 
-          <p className="max-w-md text-sm text-zinc-400">
-            Орієнтовна вартість під ключ в Україні з урахуванням доставки та
-            розмитнення. Підберемо точну комплектацію під ваш запит.
-          </p>
+          <Reveal direction="right" delay={100} className="max-w-md">
+            <p className="text-sm text-white">
+              Орієнтовна вартість під ключ в Україні з урахуванням доставки та
+              розмитнення. Підберемо точну комплектацію під ваш запит.
+            </p>
+          </Reveal>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {CARS.map((car) => (
-            <CarCard
+          {CARS.map((car, idx) => (
+            <Reveal
               key={car.id}
-              car={car}
-              onSelectCar={(carName) => onOpenLead("Каталог авто", carName)}
-            />
+              direction="fade"
+              delay={(idx % 3) * 90}
+              className="flex"
+            >
+              <CarCard
+                car={car}
+                onSelectCar={(carName) => onOpenLead("Каталог авто", carName)}
+              />
+            </Reveal>
           ))}
         </div>
       </div>
@@ -59,6 +68,7 @@ export function Catalog({ onOpenLead }: LeadTriggerProps) {
 // 2. АКЦЕНТНИЙ БАНЕР 1: «ФІКСОВАНА ВАРТІСТЬ» (текст зліва / фото справа)
 // ============================================================================
 
+// Встав сюди пряме посилання з Unsplash/Pexels або поклади файл у public/banner-fixed-price.jpg
 const FIXED_PRICE_PHOTO = "/banner-fixed-price.jpg"
 
 const FIXED_PRICE_POINTS = [
@@ -73,35 +83,38 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
   return (
     <section aria-labelledby="fixed-price-title" className="py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--gold-accent-border)] bg-gradient-to-br from-[#151412] via-[#10100f] to-[#0B0B0B]">
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--gold-accent-border)] bg-gradient-to-br from-[#161614] via-[#111110] to-[#0B0B0B]">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-0">
             {/* Ліва частина: текст */}
-            <div className="p-6 sm:p-10 lg:col-span-6 lg:p-12">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--gold-accent)]">
+            <Reveal
+              direction="left"
+              className="p-6 sm:p-10 lg:col-span-6 lg:p-12"
+            >
+              <span className="font-display mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] px-3.5 py-1 text-xs font-bold uppercase italic tracking-wider text-[var(--gold-accent)]">
                 Без прихованих доплат
               </span>
 
               <h2
                 id="fixed-price-title"
-                className="mb-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+                className="mb-4 text-3xl font-extrabold italic leading-tight tracking-tight text-white sm:text-4xl"
               >
                 Фіксована вартість у договорі
               </h2>
 
-              <p className="mb-6 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              <p className="mb-6 text-sm leading-relaxed text-white sm:text-base">
                 Ви заздалегідь знаєте повний бюджет на авто, логістику, митне
                 очищення та сертифікацію. Жодних «несподіваних» платежів у порту
                 чи по дорозі до Києва.
               </p>
 
-              <ul className="mb-8 space-y-2.5 text-sm text-zinc-200">
+              <ul className="mb-8 space-y-2.5 text-sm text-white">
                 {FIXED_PRICE_POINTS.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-[var(--gold-icon)]"
                       aria-hidden="true"
                     />
-                    <span>{point}</span>
+                    <span className="tabular-nums">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -109,19 +122,23 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
               <button
                 type="button"
                 onClick={() => onOpenLead("Фіксована вартість")}
-                className="btn-gold-primary inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-8 text-sm font-bold transition-all active:scale-95 sm:text-base"
+                className="btn-gold-primary inline-flex h-12 cursor-pointer items-center justify-center rounded-full px-8 text-sm font-semibold transition-all active:scale-95 sm:text-base"
               >
                 Розрахувати вартість
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </button>
-            </div>
+            </Reveal>
 
-            {/* Права частина: фото + декоративна UI-плашка поверх */}
-            <div className="relative min-h-[290px] sm:min-h-[360px] lg:col-span-6 lg:h-full">
+            {/* Права частина: фото + чітка UI-плашка без блюру */}
+            <Reveal
+              direction="right"
+              delay={120}
+              className="relative min-h-[290px] sm:min-h-[360px] lg:col-span-6 lg:h-full"
+            >
               {!imgFailed ? (
                 <img
                   src={FIXED_PRICE_PHOTO}
-                  alt="Перевірка та оформлення авто з Південної Кореї"
+                  alt="Робочий стіл із ноутбуком та перепискою у месенджері"
                   loading="lazy"
                   onError={() => setImgFailed(true)}
                   className="absolute inset-0 h-full w-full object-cover"
@@ -129,43 +146,43 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(203,164,93,0.18),transparent_60%),linear-gradient(135deg,#181714_0%,#0e0e0d_100%)]"
+                  className="absolute inset-0 bg-[#141412]"
                 />
               )}
 
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-black/35 to-transparent lg:bg-gradient-to-r lg:from-[#10100f] lg:via-black/25 lg:to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-black/35 to-transparent lg:bg-gradient-to-r lg:from-[#111110] lg:via-black/25 lg:to-transparent"
               />
 
               {/* Декоративна UI-плашка поверх фото */}
               <div className="relative z-10 flex h-full items-end justify-end p-5 sm:p-8">
-                <div className="w-full max-w-xs rounded-2xl border border-[var(--gold-accent-border)] bg-[#0B0B0B]/88 p-4 shadow-2xl backdrop-blur-md">
+                <div className="w-full max-w-xs rounded-2xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] p-4 shadow-2xl">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--gold-accent-soft)] text-[var(--gold-accent)]">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-accent)]">
                         <FileCheck2 className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div>
                         <p className="text-xs font-semibold text-white">
                           Договір KOREATRADE
                         </p>
-                        <p className="text-[11px] text-zinc-400">
+                        <p className="text-[11px] text-white">
                           Інвойс напряму з Кореї
                         </p>
                       </div>
                     </div>
-                    <span className="rounded-full bg-[var(--gold-accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--gold-accent)]">
+                    <span className="font-display tabular-nums rounded-full border border-[var(--gold-accent-border)] bg-[#000000] px-2.5 py-0.5 text-[11px] font-bold uppercase italic text-[var(--gold-accent)]">
                       0% доплат
                     </span>
                   </div>
 
                   <div className="space-y-1.5 border-t border-white/10 pt-3 text-xs">
-                    <div className="flex items-center justify-between text-zinc-400">
+                    <div className="flex items-center justify-between text-white">
                       <span>Огляди авто в Кореї</span>
                       <span className="font-semibold text-white">Включено</span>
                     </div>
-                    <div className="flex items-center justify-between text-zinc-400">
+                    <div className="flex items-center justify-between text-white">
                       <span>Зміна ціни в процесі</span>
                       <span className="font-semibold text-[var(--gold-accent)]">
                         Заборонено умовами
@@ -174,7 +191,7 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
@@ -197,46 +214,50 @@ export function Benefits() {
   return (
     <section id="benefits" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl sm:mb-12">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--gold-accent)]">
+        <Reveal direction="left" className="mb-10 max-w-2xl sm:mb-12">
+          <p className="font-display mb-2 text-xs font-bold uppercase italic tracking-[0.2em] text-[var(--gold-accent)]">
             Наші переваги
           </p>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-extrabold italic tracking-tight text-white sm:text-4xl">
             Чому авто з Південної Кореї
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {KOREA_BENEFITS.map((item) => {
+          {KOREA_BENEFITS.map((item, idx) => {
             const Icon = BENEFIT_ICONS[item.icon]
 
             return (
-              <article
+              <Reveal
                 key={item.id}
-                className="group relative flex flex-col rounded-3xl border border-white/10 bg-[#121210] p-6 transition-all duration-300 hover:border-[var(--gold-accent-border)]"
+                direction="fade"
+                delay={idx * 80}
+                className="flex"
               >
-                <div className="mb-6 flex items-center justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] text-[var(--gold-icon)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-xl font-bold tracking-tight text-[var(--gold-accent)]">
-                    {item.accent}
-                  </span>
-                </div>
+                <article className="relative flex w-full flex-col rounded-3xl border border-[var(--gold-btn-stroke)] bg-[#161614] p-6">
+                  <div className="mb-6 flex items-center justify-between gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-icon)]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-display tabular-nums text-xl font-extrabold italic uppercase tracking-tight text-[var(--gold-accent)]">
+                      {item.accent}
+                    </span>
+                  </div>
 
-                <h3 className="mb-2.5 text-lg font-bold leading-snug text-white">
-                  {item.title}
-                </h3>
+                  <h3 className="mb-2.5 text-lg font-extrabold italic leading-snug text-white">
+                    {item.title}
+                  </h3>
 
-                <p className="text-sm leading-relaxed text-zinc-400">
-                  {item.description}
-                </p>
+                  <p className="flex-1 text-sm leading-relaxed text-white">
+                    {item.description}
+                  </p>
 
-                <div
-                  aria-hidden="true"
-                  className="mt-6 h-[1px] w-12 bg-[var(--gold-accent-border)] transition-all duration-300 group-hover:w-full group-hover:bg-[var(--gold-accent)]"
-                />
-              </article>
+                  <div
+                    aria-hidden="true"
+                    className="mt-6 h-[2px] w-full rounded-full bg-[var(--gold-accent)]"
+                  />
+                </article>
+              </Reveal>
             )
           })}
         </div>
@@ -246,7 +267,7 @@ export function Benefits() {
 }
 
 // ============================================================================
-// 4. БЛОК «ЕТАПИ РОБОТИ» (9 кроків — інтерактивний акордеон у стилі відео)
+// 4. БЛОК «ЕТАПИ РОБОТИ» (9 кроків — БЕЗ IntersectionObserver)
 // ============================================================================
 
 export function WorkStages() {
@@ -266,13 +287,13 @@ export function WorkStages() {
         <div className="mb-12 text-center sm:mb-14">
           <h2
             id="steps-title"
-            className="text-2xl font-bold uppercase tracking-wide text-white sm:text-4xl"
+            className="text-2xl font-extrabold italic uppercase tracking-wide text-white sm:text-4xl"
           >
             Процес купівлі автомобіля з Південної Кореї
           </h2>
           <div
             aria-hidden="true"
-            className="mx-auto mt-4 h-[2px] w-16 rounded-full bg-[var(--gold-accent)]"
+            className="mx-auto mt-4 h-[3px] w-20 rounded-full bg-[var(--gold-accent)]"
           />
         </div>
 
@@ -285,20 +306,17 @@ export function WorkStages() {
             return (
               <li
                 key={stage.number}
-                className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${
+                onClick={() => handleToggle(idx)}
+                className={`relative cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-300 ${
                   isOpen
-                    ? "border-white/12 bg-[#161618]"
+                    ? "border-[var(--gold-accent-border)] bg-[#161618]"
                     : "border-transparent bg-transparent hover:bg-white/[0.02]"
                 }`}
               >
-                {/* Крупный фоновый наклонный номер справа (как на видео) */}
+                {/* Яскравий фоновий номер у JetBrains Mono (без приглушення) */}
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute right-4 top-1/2 z-0 -translate-y-1/2 select-none text-7xl font-black italic leading-none tracking-tighter transition-colors duration-300 sm:right-6 sm:text-8xl ${
-                    isOpen
-                      ? "text-[var(--gold-accent)]/45"
-                      : "text-[var(--gold-accent)]/14"
-                  }`}
+                  className="font-step-number pointer-events-none absolute right-4 top-3.5 z-0 select-none text-6xl leading-none tracking-tighter text-[var(--gold-accent)] sm:right-6 sm:top-4 sm:text-7xl"
                 >
                   {stage.number}
                 </span>
@@ -310,22 +328,17 @@ export function WorkStages() {
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      onClick={() => handleToggle(idx)}
-                      className="flex w-full cursor-pointer items-center gap-2.5 pr-20 text-left sm:pr-28"
+                      className="flex w-full cursor-pointer items-center gap-2.5 pr-24 text-left sm:pr-32"
                     >
-                      <span
-                        className={`text-base font-bold uppercase tracking-wide transition-colors duration-300 sm:text-lg ${
-                          isOpen ? "text-white" : "text-zinc-100"
-                        }`}
-                      >
+                      <span className="text-base font-extrabold italic uppercase tracking-wide text-white sm:text-lg">
                         {stage.title}
                       </span>
 
                       <span
                         className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                           isOpen
-                            ? "rotate-180 border-[var(--gold-accent)] bg-[var(--gold-accent-soft)] text-[var(--gold-accent)]"
-                            : "border-white/15 text-zinc-400"
+                            ? "rotate-180 border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-accent)]"
+                            : "border-[var(--gold-btn-stroke)] text-white"
                         }`}
                       >
                         <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -333,7 +346,7 @@ export function WorkStages() {
                     </button>
                   </h3>
 
-                  {/* Плавное раскрытие текста без резких скачков */}
+                  {/* Плавне розкриття через grid-rows + opacity; pointer-events-none у закритому стані */}
                   <div
                     id={panelId}
                     role="region"
@@ -341,11 +354,11 @@ export function WorkStages() {
                     className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                       isOpen
                         ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
+                        : "pointer-events-none grid-rows-[0fr] opacity-0"
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="space-y-2.5 pr-12 pt-3.5 text-sm leading-relaxed text-zinc-300 sm:pr-24 sm:text-[15px]">
+                      <div className="space-y-2.5 pr-20 pt-4 text-sm leading-relaxed text-white sm:pr-28 sm:text-[15px]">
                         {stage.paragraphs.map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
@@ -353,16 +366,14 @@ export function WorkStages() {
                     </div>
                   </div>
 
-                  {/* Нижний бордер-разделитель: частичный в покое -> 100% при раскрытии */}
+                  {/* Нижня лінія: помітно товща і завжди золотиста */}
                   <div
                     aria-hidden="true"
-                    className="mt-5 h-[1px] w-full overflow-hidden bg-transparent"
+                    className="mt-5 h-[3px] w-full overflow-hidden rounded-full bg-transparent"
                   >
                     <div
-                      className={`h-full transition-all duration-500 ease-out ${
-                        isOpen
-                          ? "w-full bg-[var(--gold-accent)]"
-                          : "w-2/5 bg-white/20"
+                      className={`h-full rounded-full bg-[var(--gold-accent)] transition-[width] duration-500 ease-out ${
+                        isOpen ? "w-full" : "w-1/2"
                       }`}
                     />
                   </div>
