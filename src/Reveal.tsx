@@ -11,10 +11,47 @@ type RevealProps = {
   once?: boolean
 }
 
+type Listener = {
+  onChange: (visible: boolean) => void
+  once: boolean
+}
+
+const listeners = new Map<Element, Listener>()
+let sharedObserver: IntersectionObserver | null = null
+
+function getSharedObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          const listener = listeners.get(entry.target)
+          if (!listener) return
+
+          if (entry.isIntersecting) {
+            listener.onChange(true)
+            if (listener.once) {
+              observer.unobserve(entry.target)
+              listeners.delete(entry.target)
+            }
+          } else if (!listener.once) {
+            listener.onChange(false)
+          }
+        })
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -12% 0px",
+      }
+    )
+  }
+
+  return sharedObserver
+}
+
 const HIDDEN_CLASSES: Record<RevealDirection, string> = {
-  left: "-translate-x-8 opacity-0",
-  right: "translate-x-8 opacity-0",
-  fade: "translate-y-2 opacity-0",
+  left: "-translate-x-12 opacity-0",
+  right: "translate-x-12 opacity-0",
+  fade: "translate-y-6 opacity-0",
 }
 
 export function Reveal({
@@ -39,27 +76,13 @@ export function Reveal({
       return
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(true)
-            if (once) observer.unobserve(entry.target)
-          } else if (!once) {
-            setIsVisible(false)
-          }
-        })
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    )
-
+    const observer = getSharedObserver()
+    listeners.set(el, { onChange: setIsVisible, once })
     observer.observe(el)
 
     return () => {
-      observer.disconnect()
+      observer.unobserve(el)
+      listeners.delete(el)
     }
   }, [once])
 
@@ -67,7 +90,7 @@ export function Reveal({
     <div
       ref={ref}
       style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-[opacity,transform] duration-700 ease-out will-change-transform ${
+      className={`transition-[opacity,transform,translate] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isVisible
           ? "translate-x-0 translate-y-0 opacity-100"
           : HIDDEN_CLASSES[direction]
