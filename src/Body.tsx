@@ -69,7 +69,7 @@ export function Catalog({ onOpenLead }: LeadTriggerProps) {
 // ============================================================================
 
 // Встав сюди пряме посилання з Unsplash/Pexels або поклади файл у public/banner-fixed-price.jpg
-const FIXED_PRICE_PHOTO = "/banner-fixed-price.jpg"
+const FIXED_PRICE_PHOTO = "/banner-fixed-price.png"
 
 const FIXED_PRICE_POINTS = [
   "Прозора калькуляція до початку пошуку авто",
@@ -133,7 +133,7 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
             <Reveal
               direction="right"
               delay={120}
-              className="relative min-h-[290px] sm:min-h-[360px] lg:col-span-6 lg:h-full"
+              className="relative min-h-[600px] lg:col-span-6 lg:h-full"
             >
               {!imgFailed ? (
                 <img
@@ -141,7 +141,7 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
                   alt="Робочий стіл із ноутбуком та перепискою у месенджері"
                   loading="lazy"
                   onError={() => setImgFailed(true)}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-[150%] mx-auto object-cover"
                 />
               ) : (
                 <div
@@ -156,7 +156,7 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
               />
 
               {/* Декоративна UI-плашка поверх фото */}
-              <div className="relative z-10 flex h-full items-end justify-end p-5 sm:p-8">
+              <div className="absolute z-10 flex h-full items-end justify-end  bottom-[5%] right-[5%] p-8">
                 <div className="w-full max-w-xs rounded-2xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] p-4 shadow-2xl">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
