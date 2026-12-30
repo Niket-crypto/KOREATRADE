@@ -80,6 +80,51 @@ export const KOREA_BENEFITS: readonly Benefit[] = [
 
 export const CARS: readonly Car[] = [
   {
+    id: "Hyundai-Sonata-2019",
+    name: "Hyundai Sonata",
+    price: "$15 200",
+    year: 2019,
+    mileage: "147 тис. км",
+    engine: "2.0 LPI (L4NA)",
+    fuel: "Газ (LPI)",
+    badge: "Вигідна ціна",
+    images: [
+      "/cars/2019-hyundai-sonata-1.jpg",
+      "/cars/2019-hyundai-sonata-2.jpg",
+      "/cars/2019-hyundai-sonata-3.jpg",
+    ],
+  },
+  {
+    id: "Audi-A6-2020",
+    name: "Audi A6 40TDI Quattro Premium",
+    price: "$28 300",
+    year: 2020,
+    mileage: "147 тис. км",
+    engine: "2.0 TDI 4WD (DFB)",
+    fuel: "Дизель",
+    badge: "Преміум",
+    images: [
+      "/cars/2020-audi-a6-40tdi-quattro-premium-1.jpg",
+      "/cars/2020-audi-a6-40tdi-quattro-premium-2.jpg",
+      "/cars/2020-audi-a6-40tdi-quattro-premium-3.jpg",
+    ],
+  },
+  {
+    id: "Kia-Sorento-2020",
+    name: "Kia Sorento Signature",
+    price: "$24 900",
+    year: 2020,
+    mileage: "91 тис. км",
+    engine: "2.2 TDI 2WD",
+    fuel: "Дизель",
+    badge: "Топ комплектація",
+    images: [
+      "/cars/2020-kia-sorento-signature-1.jpg",
+      "/cars/2020-kia-sorento-signature-2.jpg",
+      "/cars/2020-kia-sorento-signature-3.jpg",
+    ],
+  },
+  {
     id: "BMW-3-series-2021",
     name: "BMW 3 Series 320i M Sports",
     price: "$25 800",

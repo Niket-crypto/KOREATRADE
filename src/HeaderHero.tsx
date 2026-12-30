@@ -37,9 +37,8 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
       <div className="relative overflow-hidden rounded-full bg-[var(--bg-base)] p-[4px]">
         <div
           aria-hidden="true"
-          className={`header-gold-line pointer-events-none absolute inset-x-0 bottom-0 transition-[height] duration-300 ease-out ${
-            menuOpen ? "h-full" : "h-[3px]"
-          }`}
+          className={`header-gold-line pointer-events-none absolute inset-x-0 bottom-0 transition-[height] duration-300 ease-out ${menuOpen ? "h-full" : "h-[3px]"
+            }`}
         />
 
         <div className="relative z-10 flex h-16 items-center justify-end rounded-full bg-[var(--bg-base)] px-5 sm:px-7 md:justify-between">
@@ -83,29 +82,25 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
 
             <button
               type="button"
-              className={`flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[4px] rounded-full border transition-all duration-300 active:scale-90 md:hidden ${
-                menuOpen
+              className={`flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-[4px] rounded-full border transition-all duration-300 active:scale-90 md:hidden ${menuOpen
                   ? "border-[var(--gold-accent)] bg-[var(--gold-accent-soft)]"
                   : "border-[var(--gold-burger-border)] bg-transparent hover:border-[var(--gold-accent)]"
-              }`}
+                }`}
               aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
               <span
-                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${
-                  menuOpen ? "translate-y-[6px] rotate-45" : ""
-                }`}
+                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${menuOpen ? "translate-y-[6px] rotate-45" : ""
+                  }`}
               />
               <span
-                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${
-                  menuOpen ? "scale-x-0 opacity-0" : ""
-                }`}
+                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${menuOpen ? "scale-x-0 opacity-0" : ""
+                  }`}
               />
               <span
-                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${
-                  menuOpen ? "-translate-y-[6px] -rotate-45" : ""
-                }`}
+                className={`block h-[2px] w-4 rounded-full bg-white transition-all duration-300 ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                  }`}
               />
             </button>
           </div>
@@ -115,11 +110,10 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
       {/* Мобильное меню вне потока */}
       <div
         aria-hidden={!menuOpen}
-        className={`absolute inset-x-4 top-full mt-2 overflow-hidden rounded-3xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] shadow-2xl transition-all duration-300 ease-out sm:inset-x-6 md:hidden ${
-          menuOpen
+        className={`absolute inset-x-4 top-full mt-2 overflow-hidden rounded-3xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] shadow-2xl transition-all duration-300 ease-out sm:inset-x-6 md:hidden ${menuOpen
             ? "visible translate-y-0 opacity-100"
             : "pointer-events-none invisible -translate-y-2 opacity-0"
-        }`}
+          }`}
       >
         <nav aria-label="Мобільна навігація" className="px-5 py-3">
           <ul className="flex flex-col">
@@ -182,12 +176,12 @@ export function Hero({ onOpenLead }: LeadTriggerProps) {
             id="hero-title"
             className="mb-4 text-4xl font-extrabold italic leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
-            Авто з Кореї під ключ — точно у ваш бюджет
+            Авто з Кореї під ключ
           </h1>
 
           <p className="mb-6 max-w-xl text-sm leading-relaxed text-white sm:text-base">
             Підбираємо, перевіряємо на місці в Кореї, доставляємо та розмитнюємо
-            автомобілі з прозорою історією та фіксованою вартістю в договорі.
+            автомобілі з прозорою історією та чесним пробігом.
           </p>
 
           <ul className="mb-5 space-y-2 text-sm text-white sm:text-base">
@@ -367,11 +361,10 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
                   onClick={() => goToSlide(idx)}
                   aria-label={`Фото ${idx + 1} з ${total}`}
                   aria-current={activeIndex === idx ? "true" : undefined}
-                  className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                    activeIndex === idx
+                  className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${activeIndex === idx
                       ? "w-5 bg-[var(--gold-accent)]"
                       : "w-1.5 bg-white/45 hover:bg-white/80"
-                  }`}
+                    }`}
                 />
               ))}
             </div>

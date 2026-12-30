@@ -19,28 +19,43 @@ type LeadTriggerProps = {
 }
 
 // ============================================================================
-// 1. КАТАЛОГ «НАЙЧАСТІШЕ ЗАМОВЛЯЮТЬ»
+// 1. КАТАЛОГ «БЕСТСЕЛЕРИ»
 // ============================================================================
 
 export function Catalog({ onOpenLead }: LeadTriggerProps) {
   return (
     <section id="catalog" className="scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-10 flex flex-col gap-5 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <Reveal direction="left">
             <p className="font-display mb-2 text-xs font-bold uppercase italic tracking-[0.2em] text-[var(--gold-accent)]">
               Популярні моделі
             </p>
             <h2 className="text-3xl font-extrabold italic tracking-tight text-white sm:text-4xl">
-              Найчастіше замовляють
+              Бестселери
             </h2>
           </Reveal>
 
-          <Reveal direction="right" delay={100} className="max-w-md">
-            <p className="text-sm text-white">
-              Орієнтовна вартість під ключ в Україні з урахуванням доставки та
-              розмитнення. Підберемо точну комплектацію під ваш запит.
+          <Reveal direction="right" delay={100} className="max-w-xl">
+            <p className="text-sm leading-relaxed text-white">
+              Вартість вказано з урахуванням всіх витрат «під ключ» до постановки
+              на облік.
             </p>
+
+            <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <p className="text-sm font-medium text-white">
+                Підберемо авто згідно Ваших побажань
+              </p>
+
+              <button
+                type="button"
+                onClick={() => onOpenLead("Каталог — Підібрати авто")}
+                className="btn-gold-primary inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-5 text-sm font-semibold transition-all active:scale-95"
+              >
+                <span>Підібрати</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </Reveal>
         </div>
 
@@ -65,16 +80,16 @@ export function Catalog({ onOpenLead }: LeadTriggerProps) {
 }
 
 // ============================================================================
-// 2. АКЦЕНТНИЙ БАНЕР 1: «ФІКСОВАНА ВАРТІСТЬ» (текст зліва / фото справа)
+// 2. АКЦЕНТНИЙ БАНЕР 1: «ПРОЗОРА ВАРТІСТЬ» (текст зліва / фото справа)
 // ============================================================================
 
-// Встав сюди пряме посилання з Unsplash/Pexels або поклади файл у public/banner-fixed-price.jpg
+// Встав сюди пряме посилання з Unsplash/Pexels або поклади файл у public/banner-fixed-price.png
 const FIXED_PRICE_PHOTO = "/banner-fixed-price.png"
 
 const FIXED_PRICE_POINTS = [
   "Прозора калькуляція до початку пошуку авто",
-  "Офіційний договір без прихованих комісій",
-  "100% повернення депозиту $700 у разі зупинки пошуку",
+  "Офіційний договір без прихованих платежів",
+  "100% повернення депозиту у разі зупинки пошуку",
 ] as const
 
 export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
@@ -98,13 +113,13 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
                 id="fixed-price-title"
                 className="mb-4 text-3xl font-extrabold italic leading-tight tracking-tight text-white sm:text-4xl"
               >
-                Фіксована вартість у договорі
+                Прозора вартість у договорі
               </h2>
 
               <p className="mb-6 text-sm leading-relaxed text-white sm:text-base">
-                Ви заздалегідь знаєте повний бюджет на авто, логістику, митне
-                очищення та сертифікацію. Жодних «несподіваних» платежів у порту
-                чи по дорозі до Києва.
+                Ви заздалегідь отримуєте деталізований прорахунок авто з
+                урахуванням логістики, розмитнення, сертифікації та інших
+                супутніх оплат. Жодних несподіваних витрат.
               </p>
 
               <ul className="mb-8 space-y-2.5 text-sm text-white">
@@ -156,7 +171,7 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
               />
 
               {/* Декоративна UI-плашка поверх фото */}
-              <div className="absolute z-10 flex h-full items-end justify-end  bottom-[5%] right-[5%] p-8">
+              <div className="absolute z-10 flex h-full items-end justify-end bottom-[5%] right-[5%] p-8">
                 <div className="w-full max-w-xs rounded-2xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] p-4 shadow-2xl">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
@@ -307,11 +322,10 @@ export function WorkStages() {
               <li
                 key={stage.number}
                 onClick={() => handleToggle(idx)}
-                className={`relative cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                  isOpen
+                className={`relative cursor-pointer overflow-hidden rounded-2xl border transition-colors duration-300 ${isOpen
                     ? "border-[var(--gold-accent-border)] bg-[#161618]"
                     : "border-transparent bg-transparent hover:bg-white/[0.02]"
-                }`}
+                  }`}
               >
                 {/* Яскравий фоновий номер у JetBrains Mono (без приглушення) */}
                 <span
@@ -335,11 +349,10 @@ export function WorkStages() {
                       </span>
 
                       <span
-                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                          isOpen
+                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${isOpen
                             ? "rotate-180 border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-accent)]"
                             : "border-[var(--gold-btn-stroke)] text-white"
-                        }`}
+                          }`}
                       >
                         <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
@@ -351,11 +364,10 @@ export function WorkStages() {
                     id={panelId}
                     role="region"
                     aria-labelledby={btnId}
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      isOpen
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen
                         ? "grid-rows-[1fr] opacity-100"
                         : "pointer-events-none grid-rows-[0fr] opacity-0"
-                    }`}
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <div className="space-y-2.5 pr-20 pt-4 text-sm leading-relaxed text-white sm:pr-28 sm:text-[15px]">
@@ -372,9 +384,8 @@ export function WorkStages() {
                     className="mt-5 h-[3px] w-full overflow-hidden rounded-full bg-transparent"
                   >
                     <div
-                      className={`h-full rounded-full bg-[var(--gold-accent)] transition-[width] duration-500 ease-out ${
-                        isOpen ? "w-full" : "w-1/2"
-                      }`}
+                      className={`h-full rounded-full bg-[var(--gold-accent)] transition-[width] duration-500 ease-out ${isOpen ? "w-full" : "w-1/2"
+                        }`}
                     />
                   </div>
                 </div>
