@@ -3,7 +3,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  FileCheck2,
   Gauge,
   Percent,
   ShieldCheck,
