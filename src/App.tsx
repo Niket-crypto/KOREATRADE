@@ -3,6 +3,7 @@ import type { FormEvent } from "react"
 import { CheckCircle2, Phone, Send, X } from "lucide-react"
 import { BannerFixedPrice, Benefits, Catalog, WorkStages } from "./Body"
 import { CONTACTS } from "./data"
+import { BannerFullSupport, Footer, Reviews } from "./Footer"
 import { Header, Hero } from "./HeaderHero"
 import type { LeadModalState } from "./types"
 
@@ -34,19 +35,11 @@ export default function App() {
         <BannerFixedPrice onOpenLead={openLeadModal} />
         <Benefits />
         <WorkStages />
-        {/* Крок 3: сюди підключимо BannerFullSupport та Reviews */}
+        <BannerFullSupport onOpenLead={openLeadModal} />
+        <Reviews />
       </main>
 
-      {/* Серый цвет текста оставлен только здесь — год, бренд и улица */}
-      <footer
-        id="contacts"
-        className="border-t border-white/10 bg-[var(--bg-base)] py-8"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-sm text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
-          <span>© 2026 {CONTACTS.brand}</span>
-          <span>{CONTACTS.address}</span>
-        </div>
-      </footer>
+      <Footer onOpenLead={openLeadModal} />
 
       {leadModal.isOpen && (
         <LeadModal
@@ -151,7 +144,6 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
       aria-labelledby="lead-modal-title"
       className="fixed inset-0 z-[60] flex items-center justify-center p-4"
     >
-      {/* Чёткое затемнение без блюра */}
       <div
         aria-hidden="true"
         onClick={onClose}
@@ -170,12 +162,12 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
 
         {isSuccess ? (
           <div className="py-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] text-[var(--gold-accent)]">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-accent)]">
               <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
             </div>
             <h3
               id="lead-modal-title"
-              className="mb-2 text-2xl font-bold text-white"
+              className="mb-2 text-2xl font-extrabold italic text-white"
             >
               Заявку прийнято
             </h3>
@@ -187,14 +179,14 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
         ) : (
           <>
             <div className="mb-6 pr-8">
-              <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--gold-accent)]">
+              <span className="font-display mb-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--gold-accent-border)] bg-[var(--gold-accent-soft)] px-3 py-1 text-[11px] font-bold uppercase italic tracking-wider text-[var(--gold-accent)]">
                 <Phone className="h-3 w-3" aria-hidden="true" />
                 {CONTACTS.brand}
               </span>
 
               <h3
                 id="lead-modal-title"
-                className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                className="text-2xl font-extrabold italic tracking-tight text-white sm:text-3xl"
               >
                 {carModel ? "Запит по автомобілю" : "Підбір авто з Кореї"}
               </h3>
@@ -288,7 +280,7 @@ function LeadModal({ source, carModel, onClose }: LeadModalProps) {
               <button
                 type="submit"
                 disabled={isSending}
-                className="btn-gold-primary flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-bold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+                className="btn-gold-primary flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>{isSending ? "Відправляємо..." : "Надіслати заявку"}</span>

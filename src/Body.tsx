@@ -83,7 +83,7 @@ export function Catalog({ onOpenLead }: LeadTriggerProps) {
 // 2. АКЦЕНТНИЙ БАНЕР 1: «ПРОЗОРА ВАРТІСТЬ» (текст зліва / фото справа)
 // ============================================================================
 
-// Встав сюди пряме посилання з Unsplash/Pexels або поклади файл у public/banner-fixed-price.png
+
 const FIXED_PRICE_PHOTO = "/banner-fixed-price.png"
 
 const FIXED_PRICE_POINTS = [
@@ -170,42 +170,6 @@ export function BannerFixedPrice({ onOpenLead }: LeadTriggerProps) {
                 className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-black/35 to-transparent lg:bg-gradient-to-r lg:from-[#111110] lg:via-black/25 lg:to-transparent"
               />
 
-              {/* Декоративна UI-плашка поверх фото */}
-              <div className="absolute z-10 flex h-full items-end justify-end bottom-[5%] right-[5%] p-8">
-                <div className="w-full max-w-xs rounded-2xl border border-[var(--gold-accent-border)] bg-[var(--bg-base)] p-4 shadow-2xl">
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--gold-accent)] bg-[#000000] text-[var(--gold-accent)]">
-                        <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold text-white">
-                          Договір KOREATRADE
-                        </p>
-                        <p className="text-[11px] text-white">
-                          Інвойс напряму з Кореї
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-display tabular-nums rounded-full border border-[var(--gold-accent-border)] bg-[#000000] px-2.5 py-0.5 text-[11px] font-bold uppercase italic text-[var(--gold-accent)]">
-                      0% доплат
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5 border-t border-white/10 pt-3 text-xs">
-                    <div className="flex items-center justify-between text-white">
-                      <span>Огляди авто в Кореї</span>
-                      <span className="font-semibold text-white">Включено</span>
-                    </div>
-                    <div className="flex items-center justify-between text-white">
-                      <span>Зміна ціни в процесі</span>
-                      <span className="font-semibold text-[var(--gold-accent)]">
-                        Заборонено умовами
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </Reveal>
           </div>
         </div>
