@@ -338,9 +338,6 @@ export function Footer({ onOpenLead }: LeadTriggerProps) {
                 alt={CONTACTS.brand}
                 className="h-11 max-w-[150px] object-contain"
               />
-              <span className="border-l border-[var(--gold-accent-border)] pl-2.5 text-xs font-bold uppercase italic tracking-wide text-[var(--gold-accent)]">
-                {CONTACTS.tagline}
-              </span>
             </a>
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white">

@@ -51,9 +51,7 @@ export function Header({ onOpenLead }: LeadTriggerProps) {
               alt={CONTACTS.brand}
               className="h-12 max-w-[175px] object-contain md:h-10 md:max-w-[120px]"
             />
-            <span className="font-display hidden border-l border-[var(--gold-accent-border)] pl-2 text-xs font-bold uppercase italic tracking-wide text-[var(--gold-accent)] md:inline-block">
-              {CONTACTS.tagline}
-            </span>
+
           </a>
 
           <nav aria-label="Основна навігація" className="hidden md:block">
