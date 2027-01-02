@@ -255,7 +255,7 @@ export function Reviews() {
         <Reveal direction="fade">
           <div
             ref={trackRef}
-            className="no-scrollbar -mx-4 flex touch-pan-x snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+            className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden px-4 pb-2 sm:mx-0 sm:px-0"
           >
             {REVIEWS.map((review) => (
               <article

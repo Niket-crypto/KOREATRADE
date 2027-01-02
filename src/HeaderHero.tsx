@@ -294,7 +294,7 @@ export function CarCard({ car, onSelectCar }: CarCardProps) {
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="no-scrollbar flex h-full w-full touch-pan-x snap-x snap-mandatory overflow-x-auto"
+          className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden"
         >
           {car.images.map((src, idx) => (
             <div

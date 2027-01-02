@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* Шрифти */
+  
   --font-display: "Exo 2", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono-step: "JetBrains Mono", monospace;
 
-  /* Тёмные плашки и фоны */
+  
   --bg-base: #0B0B0B;
   --bg-btn-secondary-base: #121210;
   --bg-btn-secondary: rgba(18, 18, 16, 0.6);
 
-  /* Главная кнопка («Підібрати авто») */
+  
   --gold-btn-gradient: linear-gradient(90deg, #C7A357 0%, #DCB871 50%, #C59F58 100%);
   --gold-btn-gradient-hover: linear-gradient(
     90deg,
@@ -23,7 +23,7 @@
   );
   --gold-btn-text: #1A1408;
 
-  /* Вторичные золотые акценты */
+  
   --gold-accent: #CBA45D;
   --gold-accent-border: rgba(203, 164, 93, 0.35);
   --gold-accent-soft: rgba(203, 164, 93, 0.15);
@@ -97,7 +97,7 @@
   background: var(--gold-btn-gradient-hover);
 }
 
-/* Кнопка с идеально симметричными разрывами бордера */
+
 .btn-broken-border-rect {
   fill: none;
   stroke: var(--gold-btn-stroke);
